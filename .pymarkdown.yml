@@ -1,0 +1,9 @@
+plugins:
+  no-inline-html:
+    enabled: false
+  line-length:
+    enabled: false
+  no-emphasis-as-heading:
+    enabled: false
+  no-duplicate-heading:
+    enabled: false

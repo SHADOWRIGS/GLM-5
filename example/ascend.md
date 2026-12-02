@@ -8,11 +8,11 @@
   
 ### Model Weight  
   
-- ==GLM-5.0==(BF16 version): [Download model weight](https://www.modelscope.cn/models/ZhipuAI/GLM-5).  
-- ==GLM-5.0-w4a8==(Quantized version without mtp): [Download model weight](https://modelers.cn/models/Eco-Tech/GLM-5-w4a8).  
+- `GLM-5.0`(BF16 version): [Download model weight](https://www.modelscope.cn/models/ZhipuAI/GLM-5).  
+- `GLM-5.0-w4a8`(Quantized version without mtp): [Download model weight](https://modelers.cn/models/Eco-Tech/GLM-5-w4a8).  
 - You can use [msmodelslim](https://gitcode.com/Ascend/msmodelslim) to quantify the model naively.  
   
-It is recommended to download the model weight to the shared directory of multiple nodes, such as ==/root/.cache/==  
+It is recommended to download the model weight to the shared directory of multiple nodes, such as `/root/.cache/`  
   
 ### Installation
 
@@ -101,9 +101,9 @@ docker run --rm \
   
 In addition, if you don't want to use the docker image as above, you can also build all from source:  
   
-- Install ==vllm-ascend== from source, refer to [installation](https://docs.vllm.ai/projects/ascend/en/latest/installation.html).  
+- Install `vllm-ascend` from source, refer to [installation](https://docs.vllm.ai/projects/ascend/en/latest/installation.html).  
   
-To inference ==GLM-5==, you should upgrade vllm、vllm-ascend、transformers to main branches:  
+To inference `GLM-5`, you should upgrade vllm、vllm-ascend、transformers to main branches:  
   
 ```bash
 # upgrade vllm
@@ -182,7 +182,7 @@ yum install numactl
 
 ```
   
-Run the build command. The executable ==build/xllm/core/server/xllm== is generated under ==build/==:  
+Run the build command. The executable `build/xllm/core/server/xllm` is generated under `build/`:  
   
 ```bash
 python setup.py build --device a3
@@ -201,7 +201,7 @@ Not test yet.
   
 **A3 series**  
   
-- Quantized model ==glm5_w4a8== can be deployed on 1 Atlas 800 A3 (128G × 8) .  
+- Quantized model `glm5_w4a8` can be deployed on 1 Atlas 800 A3 (128G × 8) .  
   
 Run the following script to execute online inference.  
   
@@ -250,7 +250,7 @@ python3 -m sglang.launch_server \
   
 ### Multi-node Deployment  
   
-- ==GLM-5-bf16==: require at least 2 Atlas 800 A3 (128G × 8).  
+- `GLM-5-bf16`: require at least 2 Atlas 800 A3 (128G × 8).  
   
 **A3 series**  
   
@@ -337,7 +337,7 @@ Not test yet.
   
 **A3 series**  
   
-- Quantized model ==glm-5-w4a8== can be deployed on 1 Atlas 800 A3 (128G × 8) .  
+- Quantized model `glm-5-w4a8` can be deployed on 1 Atlas 800 A3 (128G × 8) .  
   
 Run the following script to execute online inference.  
   
@@ -376,8 +376,8 @@ vllm serve /root/.cache/modelscope/hub/models/vllm-ascend/GLM5-w4a8 \
 **Notice:**  
 The parameters are explained as follows:  
   
-- For single-node deployment, we recommend using ==dp1tp16== and turn off expert parallel in low-latency scenarios.  
-- ==--async-scheduling== Asynchronous scheduling is a technique used to optimize inference efficiency. It allows non-blocking task scheduling to improve concurrency and throughput, especially when processing large-scale models.  
+- For single-node deployment, we recommend using `dp1tp16` and turn off expert parallel in low-latency scenarios.  
+- `--async-scheduling` Asynchronous scheduling is a technique used to optimize inference efficiency. It allows non-blocking task scheduling to improve concurrency and throughput, especially when processing large-scale models.  
   
 ### Multi-node Deployment  
   
@@ -387,7 +387,7 @@ Not test yet.
   
 **A3 series**  
   
-- ==glm-5-bf16==: require at least 2 Atlas 800 A3 (128G × 8).  
+- `glm-5-bf16`: require at least 2 Atlas 800 A3 (128G × 8).  
   
 Run the following scripts on two nodes respectively.  
   
@@ -499,7 +499,7 @@ Not test yet.
   
 **A3 series**  
   
-- Quantized model ==glm-5-w8a8== can be deployed on 1 Atlas 800 A3 (128G × 8) .  
+- Quantized model `glm-5-w8a8` can be deployed on 1 Atlas 800 A3 (128G × 8) .  
   
 ### GLM-5 Weight Quantization  
   
@@ -618,8 +618,8 @@ done
 
 ```
   
-**++Notice:++**++ ++  
-++The parameters are explained as follows:++  
+**Notice:**
+The parameters are explained as follows:  
   
 ```bash
 #numactl -C $((i*12))-$((i*12+11))  
@@ -638,19 +638,19 @@ done
 
 ```
   
-++If logs show "Brpc Server Started", the service has started successfully.++  
+If logs show "Brpc Server Started", the service has started successfully.  
   
-### ++Multi-node Deployment++  
+### Multi-node Deployment  
   
-**++A2 series++**  
+**A2 series**  
   
-++Not test yet.++  
+Not test yet.  
   
-**++A3 series++**  
+**A3 series**  
   
-++Run the following scripts on two nodes respectively.++  
+Run the following scripts on two nodes respectively.  
   
-**++node 0++**  
+**node 0**  
   
 ```bash
 MASTER_NODE_ADDR="11.87.49.110:19990"
@@ -734,17 +734,17 @@ done
 
 ```
   
-++ranktable configuration guide: [https://www.hiascend.com/document/detail/zh/canncommercial/83RC1/hccl/hcclug/hcclug_000014.html](https://www.hiascend.com/document/detail/zh/canncommercial/83RC1/hccl/hcclug/hcclug_000014.html)++  
+ranktable configuration guide: [https://www.hiascend.com/document/detail/zh/canncommercial/83RC1/hccl/hcclug/hcclug_000014.html](https://www.hiascend.com/document/detail/zh/canncommercial/83RC1/hccl/hcclug/hcclug_000014.html)  
   
-### ++Prefill-Decode Disaggregation++  
+### Prefill-Decode Disaggregation  
   
-### ++etcd\xllm-service Installation++  
+### etcd\xllm-service Installation  
   
-++==xllm== supports Dependencies deployment. This needs to be used together with another open-source project, [xllm service](https://github.com/jd-opensource/xllm-service).++  
+`xllm` supports Dependencies deployment. This needs to be used together with another open-source project, [xllm service](https://github.com/jd-opensource/xllm-service).  
   
-### ++xLLM Service Dependencies++  
+### xLLM Service Dependencies  
   
-++First, clone and install ==xllm service==, similar to installing/building ==xllm==:++  
+First, clone and install `xllm service`, similar to installing/building `xllm`:  
   
 ```bash
 git clone https://github.com/jd-opensource/xllm-service
@@ -754,25 +754,25 @@ git submodule update
 
 ```
   
-### ++Install etcd++  
+### Install etcd  
   
-++==xllm_service== depends on [etcd](https://github.com/etcd-io/etcd). Install it via the official [installation script](https://github.com/etcd-io/etcd/releases). The default install path in that script is ==/tmp/etcd-download-test/etcd==. You can either modify the path in the script or move it manually afterward:++  
+`xllm_service` depends on [etcd](https://github.com/etcd-io/etcd). Install it via the official [installation script](https://github.com/etcd-io/etcd/releases). The default install path in that script is `/tmp/etcd-download-test/etcd`. You can either modify the path in the script or move it manually afterward:  
   
 ```bash
 mv /tmp/etcd-download-test/etcd /path/to/your/etcd
 
 ```
   
-### ++Build xLLM Service++  
+### Build xLLM Service  
   
-++Apply the patch first:++  
+Apply the patch first:  
   
 ```bash
 sh prepare.sh
 
 ```
   
-++Then build:++  
+Then build:  
   
 ```bash
 mkdir -p build
@@ -783,42 +783,47 @@ cd ..
 
 ```
   
-++!!! warning "Possible errors" ++  
-++You may encounter installation errors for ==boost-locale== and ==boost-interprocess==: ==vcpkg-src/packages/boost-locale_x64-linux/include: No such file or directory==, ==/vcpkg-src/packages/boost-interprocess_x64-linux/include: No such file or directory== ++  
-++Reinstall these packages with ==vcpkg==: ++  
-++==bash /path/to/vcpkg remove boost-locale boost-interprocess /path/to/vcpkg install boost-locale:x64-linux /path/to/vcpkg install boost-interprocess:x64-linux ==++  
+!!! warning "Possible errors"
+You may encounter installation errors for `boost-locale` and `boost-interprocess`: `vcpkg-src/packages/boost-locale_x64-linux/include: No such file or directory`, `/vcpkg-src/packages/boost-interprocess_x64-linux/include: No such file or directory`
+Reinstall these packages with `vcpkg`:
+
+```bash
+/path/to/vcpkg remove boost-locale boost-interprocess
+/path/to/vcpkg install boost-locale:x64-linux
+/path/to/vcpkg install boost-interprocess:x64-linux
+```  
   
-### ++Run in Dependencies Mode++  
+### Run in Dependencies Mode  
   
-++Start etcd:++  
+Start etcd:  
   
 ```bash
 ./etcd-download-test/etcd --listen-peer-urls 'http://localhost:2390'  --listen-client-urls 'http://localhost:2389' --advertise-client-urls  'http://localhost:2391'
 
 ```
   
-++For cross-machine deployment, etcd can be configured as follows:++  
+For cross-machine deployment, etcd can be configured as follows:  
   
 ```bash
 /tmp/etcd-download-test/etcd --listen-peer-urls 'http://0.0.0.0:3390' --listen-client-urls 'http://0.0.0.0:3389' --advertise-client-urls 'http://11.87.191.82:3389'
 
 ```
   
-++Start xllm service:++  
+Start xllm service:  
   
 ```bash
 ENABLE_DECODE_RESPONSE_TO_SERVICE=true ./xllm_master_serving --etcd_addr="127.0.0.1:12389" --http_server_port 28888 --rpc_server_port 28889 --tokenizer_path=/export/home/models/GLM-5-W8A8/
 
 ```
   
-++For cross-machine deployment, start xllm service with:++  
+For cross-machine deployment, start xllm service with:  
   
 ```bash
 ENABLE_DECODE_RESPONSE_TO_SERVICE=true ../xllm-service/build/xllm_service/xllm_master_serving --etcd_addr="11.87.191.82:3389" --http_server_port 38888 --rpc_server_port 38889 --tokenizer_path=/export/home/models/GLM-5-W8A8/
 
 ```
   
-- ++Start Prefill instances++  
+- Start Prefill instances  
   
 ```bash
   BATCH_SIZE=256
@@ -932,12 +937,12 @@ done
   
 Notes:  
   
-- PD separation requires reading ==/etc/hccn.conf==; ensure the host file is mounted into the container.  
+- PD separation requires reading `/etc/hccn.conf`; ensure the host file is mounted into the container.  
   
-- ==etcd_addr== must match the ==etcd_addr== used by ==xllm_service==.  
-- The test command is similar to the one above. For `curl http://localhost:{PORT}/v1/chat/completions ...`, use the xLLM service ==http_server_port== as ==PORT==.  
+- `etcd_addr` must match the `etcd_addr` used by `xllm_service`.  
+- The test command is similar to the one above. For `curl http://localhost:{PORT}/v1/chat/completions ...`, use the xLLM service `http_server_port` as `PORT`.  
   
-- When deploying multiple P or Q instances across machines (for example, two P instances), add ==--rank_tablefile== to enable communication.  
+- When deploying multiple P or Q instances across machines (for example, two P instances), add `--rank_tablefile` to enable communication.  
   
 ## Accuracy Evaluation  
   

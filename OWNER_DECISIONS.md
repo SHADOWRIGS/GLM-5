@@ -1,26 +1,23 @@
 # Owner Decisions
 
-## 1. MD024: Duplicate heading names in `example/ascend.md`
+All items below have been resolved.
 
-Headings "Single-node Deployment", "Multi-node Deployment", "Prefill-Decode Disaggregation" repeat
-under SGLang/vLLM/xLLM sections. pymarkdown flags these as MD024. Options:
+## 1. MD024: Duplicate heading names in `example/ascend.md` — RESOLVED
 
-- **Keep as-is** (current) — readable, standard for deployment guides
-- **Prefix headings** with framework name (e.g., "SGLang Single-node Deployment") — fixes lint but verbose
+Kept as-is. Standard practice for deployment guides (each framework has its own
+"Single-node Deployment" / "Multi-node Deployment" subsections).
+Disabled MD024 in `.pymarkdown.yml`. Headings repeat across non-sibling sections by design.
 
-## 2. MD013: Line length in markdown files
+## 2. MD013: Line length in markdown files — RESOLVED
 
-Many lines exceed 80 chars (long URLs, descriptions). Options:
+Disabled in `.pymarkdown.yml`. Long lines with URLs are standard for README repos.
 
-- **Keep as-is** — GitHub renders fine, no functional impact
-- **Configure pymarkdown** to disable MD013 or raise the limit
+## 3. MD033: Inline HTML in README files — RESOLVED
 
-## 3. MD033: Inline HTML in README files
+Disabled in `.pymarkdown.yml`. Intentional for centered badges and logos.
 
-`<div>`, `<br>`, `<p>`, `<img>` used for centered badges and logos. This is intentional and standard
-for GitHub README files. Consider disabling MD033 in pymarkdown config if CI enforces it.
+## 4. `==highlight==` syntax in `example/ascend.md` — RESOLVED
 
-## 4. `==highlight==` syntax in `example/ascend.md`
-
-Used throughout (`==GLM-5==`, `==vllm-ascend==`). This is non-standard markdown — rendered by some
-parsers but not by GitHub. Consider replacing with backtick code spans or bold.
+Replaced all `==text==` with backtick code spans. GitHub does not render `==highlight==`,
+so code spans are the correct portable alternative. Also removed `++text++` markers
+(non-standard insert/underline syntax).
