@@ -13,6 +13,13 @@
     👉 One click to <a href="https://chat.z.ai">GLM-5</a>.
 </p>
 
+## Table of Contents
+
+1. [Introduction](#introduction)
+2. [Download Model](#download-model)
+3. [Serve GLM-5 Locally](#serve-glm-5-locally)
+4. [Citation](#citation)
+
 ## Introduction
 
 We are launching GLM-5, targeting complex systems engineering and long-horizon agentic tasks. Scaling is still one of the most important ways to improve the intelligence efficiency of Artificial General Intelligence (AGI). Compared to GLM-4.5, GLM-5 scales from 355B parameters (32B active) to 744B parameters (40B active), and increases pre-training data from 23T to 28.5T tokens. GLM-5 also integrates DeepSeek Sparse Attention (DSA), largely reducing deployment cost while preserving long-context capacity.
@@ -58,7 +65,7 @@ vLLM, SGLang, and xLLM all support local deployment of GLM-5. A simple deploymen
 
     then upgrade transformers:
 
-    ```
+    ```shell
     pip install git+https://github.com/huggingface/transformers.git
     ```
 
@@ -109,7 +116,7 @@ vLLM, SGLang, and xLLM all support local deployment of GLM-5. A simple deploymen
 
 + xLLM and other Ascend NPU
 
-    Please check the deployment guide [here](https://github.com/zai-org/GLM-5/blob/main/example/ascend.md).
+    Please check the [deployment guide](https://github.com/zai-org/GLM-5/blob/main/example/ascend.md).
 
 ## Citation
 
